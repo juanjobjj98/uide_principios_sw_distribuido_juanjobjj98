@@ -1,0 +1,23 @@
+// ============================================================================
+// Módulo common: lo comparten las implementaciones TCP y UDP.
+//   common.gui      -> código base del curso (ClientGui, PicturePanel, OutputPanel,
+//                      GridMaker) adaptado, más CardRenderer
+//   common.net      -> NetworkUtils y JsonUtils (enmarcado por longitud explícita)
+//   common.protocol -> sobre (header + payload) del protocolo JSON y códigos de error
+//   common.util     -> utilidades de texto, imágenes y registro (log)
+// ============================================================================
+apply plugin: 'java-library'
+
+dependencies {
+    // org.json se expone a tcp y udp porque el protocolo usa JSONObject en sus firmas.
+    api "org.json:json:${rootProject.orgJsonVersion}"
+}
+
+// Utilidad del código base: corta una imagen en una cuadrícula de N x N.
+// Ejemplo: gradlew :common:Maker --args="img/game/welcome.jpg 2"
+tasks.register('Maker', JavaExec) {
+    group = 'utilidades'
+    description = 'GridMaker del código base: divide una imagen en una cuadrícula N x N.'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'common.gui.GridMaker'
+}

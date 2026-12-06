@@ -1,0 +1,109 @@
+{
+  "description": "Personajes del juego ¿Quién lo dijo? Cada uno tiene exactamente 4 frases (de la más difícil a la más fácil) y una imagen asociada.",
+  "characters": [
+    {
+      "id": "darth-vader",
+      "name": "Darth Vader",
+      "film": "Star Wars",
+      "image": "img/characters/darth-vader.jpg",
+      "aliases": ["vader", "lord vader", "anakin", "anakin skywalker"],
+      "quotes": [
+        "Encuentro tu falta de fe perturbadora.",
+        "No conoces el poder del lado oscuro.",
+        "Únete a mí y juntos gobernaremos la galaxia como padre e hijo.",
+        "No, yo soy tu padre."
+      ]
+    },
+    {
+      "id": "terminator",
+      "name": "Terminator (T-800)",
+      "film": "Terminator",
+      "image": "img/characters/terminator.jpg",
+      "aliases": ["terminator", "t-800", "t800", "exterminador", "el exterminador"],
+      "quotes": [
+        "Necesito tu ropa, tus botas y tu motocicleta.",
+        "Ven conmigo si quieres vivir.",
+        "Hasta la vista, baby.",
+        "Volveré."
+      ]
+    },
+    {
+      "id": "forrest-gump",
+      "name": "Forrest Gump",
+      "film": "Forrest Gump",
+      "image": "img/characters/forrest-gump.jpg",
+      "aliases": ["forrest", "gump"],
+      "quotes": [
+        "Jenny y yo éramos como chícharos y zanahorias.",
+        "Ese día, sin razón en particular, decidí salir a correr un poco.",
+        "Tonto es el que hace tonterías.",
+        "Mi mamá siempre decía que la vida es como una caja de chocolates."
+      ]
+    },
+    {
+      "id": "joker",
+      "name": "Joker (Guasón)",
+      "film": "Batman: El caballero de la noche",
+      "image": "img/characters/joker.jpg",
+      "aliases": ["joker", "guason", "el guason", "el joker", "jocker"],
+      "quotes": [
+        "Soy como un perro persiguiendo autos: no sabría qué hacer si alcanzara uno.",
+        "Introduce un poco de anarquía y todo se convierte en caos.",
+        "Lo que no te mata te hace... más extraño.",
+        "¿Por qué tan serio?"
+      ]
+    },
+    {
+      "id": "gandalf",
+      "name": "Gandalf",
+      "film": "El Señor de los Anillos",
+      "image": "img/characters/gandalf.jpg",
+      "aliases": ["gandalf el gris", "gandalf el blanco", "mithrandir"],
+      "quotes": [
+        "Solo nos queda decidir qué hacer con el tiempo que se nos ha dado.",
+        "Un mago nunca llega tarde, ni pronto: llega exactamente cuando se lo propone.",
+        "¡Huyan, insensatos!",
+        "¡No puedes pasar!"
+      ]
+    },
+    {
+      "id": "jack-sparrow",
+      "name": "Jack Sparrow",
+      "film": "Piratas del Caribe",
+      "image": "img/characters/jack-sparrow.jpg",
+      "aliases": ["capitan jack sparrow", "capitan sparrow", "sparrow", "jack"],
+      "quotes": [
+        "Las únicas reglas que importan: lo que un hombre puede y no puede hacer.",
+        "El problema no es el problema; el problema es tu actitud ante el problema.",
+        "No todo tesoro es oro y plata, amigo.",
+        "¿Por qué siempre se acaba el ron?"
+      ]
+    },
+    {
+      "id": "tony-stark",
+      "name": "Tony Stark (Iron Man)",
+      "film": "Iron Man / Avengers",
+      "image": "img/characters/tony-stark.jpg",
+      "aliases": ["tony stark", "iron man", "ironman", "stark", "tony", "hombre de hierro"],
+      "quotes": [
+        "A veces tienes que correr antes de poder caminar.",
+        "Si no eres nada sin el traje, entonces no deberías tenerlo.",
+        "Genio, millonario, playboy, filántropo.",
+        "Te amo 3000."
+      ]
+    },
+    {
+      "id": "mufasa",
+      "name": "Mufasa",
+      "film": "El Rey León",
+      "image": "img/characters/mufasa.jpg",
+      "aliases": ["rey mufasa", "el rey mufasa"],
+      "quotes": [
+        "Todo lo que ves coexiste en un delicado equilibrio.",
+        "Ser valiente no significa que vayas a buscar problemas.",
+        "Todo lo que toca la luz es nuestro reino.",
+        "Recuerda quién eres."
+      ]
+    }
+  ]
+}

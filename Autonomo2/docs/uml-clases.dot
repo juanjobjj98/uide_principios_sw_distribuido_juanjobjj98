@@ -1,0 +1,94 @@
+// Diagrama UML principal del Aprendizaje Autónomo 2 (generado para Graphviz)
+// Para regenerar la imagen: dot -Tpng -Gdpi=110 docs/uml-clases.dot -o docs/uml-clases.png
+digraph UML {
+  graph [rankdir=TB, fontname="DejaVu Sans", fontsize=20, labelloc=t, nodesep=0.35, ranksep=0.6, newrank=true, pad=0.3, compound=true, bgcolor="white",
+         label="Diagrama de clases - \"¿Quién lo dijo?\" (cliente-servidor TCP y UDP con protocolo JSON)\n\n"];
+  node [shape=plain, fontname="DejaVu Sans", fontsize=10];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#555555", fontcolor="#333333"];
+  subgraph cluster_gui {
+    label="common.gui  -  interfaz gráfica del código base (adaptada)"; fontsize=13; style="rounded,filled"; fillcolor="#FAFAFC"; color="#8893A8"; fontname="DejaVu Sans Bold";
+    ClientGui [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" COLOR="#3B4A6B"><TR><TD BGCOLOR="#FFE7B3"><FONT POINT-SIZE="9">&laquo;código base&raquo;</FONT><BR/><B>ClientGui</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ IMAGE_WIDTH = 560<BR ALIGN="LEFT"/>+ IMAGE_HEIGHT = 315<BR ALIGN="LEFT"/></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ show()<BR ALIGN="LEFT"/>+ newGame(dimension)<BR ALIGN="LEFT"/>+ insertImage(file, row, col)<BR ALIGN="LEFT"/>+ showImage(image)<BR ALIGN="LEFT"/>+ appendOutput(message)<BR ALIGN="LEFT"/>+ setStatus(text)<BR ALIGN="LEFT"/>+ submitClicked()<BR ALIGN="LEFT"/>+ inputUpdated(input)<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+    InputListener [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" COLOR="#3B4A6B"><TR><TD BGCOLOR="#F3E5F5"><FONT POINT-SIZE="9">&laquo;interface&raquo;</FONT><BR/><B>ClientGui.InputListener</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ onInput(text)<BR ALIGN="LEFT"/>+ onClose()<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+    OutputPanel [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" COLOR="#3B4A6B"><TR><TD BGCOLOR="#FFE7B3"><FONT POINT-SIZE="9">&laquo;código base&raquo;</FONT><BR/><B>OutputPanel</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">- input : JTextField<BR ALIGN="LEFT"/>- area : JTextArea<BR ALIGN="LEFT"/>- status : JLabel<BR ALIGN="LEFT"/></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ getInputText() : String<BR ALIGN="LEFT"/>+ appendOutput(message)<BR ALIGN="LEFT"/>+ setStatus(text)<BR ALIGN="LEFT"/>+ addEventHandlers(h)<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+    EventHandlers [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" COLOR="#3B4A6B"><TR><TD BGCOLOR="#F3E5F5"><FONT POINT-SIZE="9">&laquo;interface&raquo;</FONT><BR/><B>OutputPanel.EventHandlers</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ inputUpdated(input)<BR ALIGN="LEFT"/>+ submitClicked()<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+    PicturePanel [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" COLOR="#3B4A6B"><TR><TD BGCOLOR="#FFE7B3"><FONT POINT-SIZE="9">&laquo;código base&raquo;</FONT><BR/><B>PicturePanel</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">- labels : JLabel[][]<BR ALIGN="LEFT"/>- state : States<BR ALIGN="LEFT"/></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ newGame(dimension)<BR ALIGN="LEFT"/>+ insertImage(fname, row, col)<BR ALIGN="LEFT"/>+ insertImage(img, row, col)<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+    GridMaker [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" COLOR="#3B4A6B"><TR><TD BGCOLOR="#FFE7B3"><FONT POINT-SIZE="9">&laquo;código base&raquo;</FONT><BR/><B>GridMaker</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ resize(img, w, h) : BufferedImage {static}<BR ALIGN="LEFT"/>+ cropImage(img, x, y, w, h) {static}<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+    CardRenderer [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" COLOR="#3B4A6B"><TR><TD BGCOLOR="#E3ECFA"><B>CardRenderer</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ quoteCard(bg, quote, badge) {static}<BR ALIGN="LEFT"/>+ captionCard(bg, title, subtitle) {static}<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+  }
+  subgraph cluster_proto {
+    label="common.net  /  common.protocol  -  enmarcado y protocolo JSON"; fontsize=13; style="rounded,filled"; fillcolor="#FAFAFC"; color="#8893A8"; fontname="DejaVu Sans Bold";
+    NetworkUtils [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" COLOR="#3B4A6B"><TR><TD BGCOLOR="#FFE7B3"><FONT POINT-SIZE="9">&laquo;Starter-2-1&raquo;</FONT><BR/><B>NetworkUtils</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ MAX_MESSAGE_BYTES = 8 MB<BR ALIGN="LEFT"/></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ send(out, bytes) {static}<BR ALIGN="LEFT"/>+ receive(in) : byte[] {static}<BR ALIGN="LEFT"/>+ receive(socket, in, waitMs) : byte[] {static}<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+    JsonUtils [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" COLOR="#3B4A6B"><TR><TD BGCOLOR="#FFE7B3"><FONT POINT-SIZE="9">&laquo;Starter-2-1&raquo;</FONT><BR/><B>JsonUtils</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ fromByteArray(bytes) : JSONObject {static}<BR ALIGN="LEFT"/>+ toByteArray(json) : byte[] {static}<BR ALIGN="LEFT"/>+ summarize(json) : String {static}<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+    Message [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" COLOR="#3B4A6B"><TR><TD BGCOLOR="#E3ECFA"><B>Message</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ PROTOCOL = "QLD"<BR ALIGN="LEFT"/>+ VERSION = 1<BR ALIGN="LEFT"/></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ build(type, seq, replyTo, payload) {static}<BR ALIGN="LEFT"/>+ parse(bytes) : JSONObject {static}<BR ALIGN="LEFT"/>+ error(seq, replyTo, code, detail, type) {static}<BR ALIGN="LEFT"/>+ requireText(msg, field, max) {static}<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+    ErrorCode [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" COLOR="#3B4A6B"><TR><TD BGCOLOR="#E8F5E9"><FONT POINT-SIZE="9">&laquo;enumeration&raquo;</FONT><BR/><B>ErrorCode</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">BAD_JSON<BR ALIGN="LEFT"/>BAD_ENVELOPE<BR ALIGN="LEFT"/>UNSUPPORTED_VERSION<BR ALIGN="LEFT"/>UNKNOWN_TYPE<BR ALIGN="LEFT"/>INVALID_STATE<BR ALIGN="LEFT"/>INVALID_FIELD<BR ALIGN="LEFT"/>NO_MORE_CLUES<BR ALIGN="LEFT"/>MESSAGE_TOO_LARGE<BR ALIGN="LEFT"/>SERVER_BUSY<BR ALIGN="LEFT"/>INTERNAL_ERROR<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+    ProtocolException [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" COLOR="#3B4A6B"><TR><TD BGCOLOR="#E3ECFA"><B>ProtocolException</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">- code : ErrorCode<BR ALIGN="LEFT"/>- replyTo : Integer<BR ALIGN="LEFT"/></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ code() : ErrorCode<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+  }
+  subgraph cluster_tcpclient {
+    label="tcp.client"; fontsize=13; style="rounded,filled"; fillcolor="#FAFAFC"; color="#8893A8"; fontname="DejaVu Sans Bold";
+    GameClient [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" COLOR="#3B4A6B"><TR><TD BGCOLOR="#E3ECFA"><B>GameClient</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">- state : State<BR ALIGN="LEFT"/>- countdown : Timer<BR ALIGN="LEFT"/></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ main(args) {static}<BR ALIGN="LEFT"/>+ onInput(text)<BR ALIGN="LEFT"/>+ onMessage(message)<BR ALIGN="LEFT"/>+ onDisconnected(reason)<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+    ServerConnection [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" COLOR="#3B4A6B"><TR><TD BGCOLOR="#E3ECFA"><B>ServerConnection</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">- socket : Socket<BR ALIGN="LEFT"/>- seq : AtomicInteger<BR ALIGN="LEFT"/></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ connect(host, port, listener) {static}<BR ALIGN="LEFT"/>+ startReading()<BR ALIGN="LEFT"/>+ send(type, payload) : JSONObject<BR ALIGN="LEFT"/>+ close()<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+    CommandParser [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" COLOR="#3B4A6B"><TR><TD BGCOLOR="#E3ECFA"><B>CommandParser</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ parse(text, askingName, askingReplay) {static}<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+  }
+  subgraph cluster_tcpserver {
+    label="tcp.server"; fontsize=13; style="rounded,filled"; fillcolor="#FAFAFC"; color="#8893A8"; fontname="DejaVu Sans Bold";
+    GameServer [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" COLOR="#3B4A6B"><TR><TD BGCOLOR="#E3ECFA"><B>GameServer</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ main(args) {static}<BR ALIGN="LEFT"/>- acceptLoop(server, ...)<BR ALIGN="LEFT"/>- rejectBusy(socket, max)<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+    ClientSession [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" COLOR="#3B4A6B"><TR><TD BGCOLOR="#E3ECFA"><FONT POINT-SIZE="9">&laquo;Runnable&raquo;</FONT><BR/><B>ClientSession</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">- state : State<BR ALIGN="LEFT"/>- playerName : String<BR ALIGN="LEFT"/>- game : Game<BR ALIGN="LEFT"/>- seq : int<BR ALIGN="LEFT"/></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ run()<BR ALIGN="LEFT"/>- processNext()<BR ALIGN="LEFT"/>- handle(bytes)<BR ALIGN="LEFT"/>- onName() / onStart() / onGuess()<BR ALIGN="LEFT"/>- onMore() / onNext() / onReplay() / onQuit()<BR ALIGN="LEFT"/>- endGame(won, replyTo)<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+    State [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" COLOR="#3B4A6B"><TR><TD BGCOLOR="#E8F5E9"><FONT POINT-SIZE="9">&laquo;enumeration&raquo;</FONT><BR/><B>ClientSession.State</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">WAITING_NAME<BR ALIGN="LEFT"/>READY<BR ALIGN="LEFT"/>PLAYING<BR ALIGN="LEFT"/>GAME_OVER<BR ALIGN="LEFT"/>CLOSED<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+    Game [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" COLOR="#3B4A6B"><TR><TD BGCOLOR="#E3ECFA"><B>Game</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">- durationMillis : long<BR ALIGN="LEFT"/>- target : int<BR ALIGN="LEFT"/>- correctCount : int<BR ALIGN="LEFT"/>- points : int<BR ALIGN="LEFT"/></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ start()<BR ALIGN="LEFT"/>+ remainingMillis() : long<BR ALIGN="LEFT"/>+ currentQuote() : String<BR ALIGN="LEFT"/>+ revealNextClue()<BR ALIGN="LEFT"/>+ skipCharacter()<BR ALIGN="LEFT"/>+ guess(answer) : GuessOutcome<BR ALIGN="LEFT"/>+ finish(won) : int<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+    Scoring [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" COLOR="#3B4A6B"><TR><TD BGCOLOR="#E3ECFA"><B>Scoring</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ BASE_POINTS = 10<BR ALIGN="LEFT"/></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ pointsForCorrect(attempts, clues) {static}<BR ALIGN="LEFT"/>+ winBonus(remainingMs) {static}<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+    MovieCharacter [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" COLOR="#3B4A6B"><TR><TD BGCOLOR="#E3ECFA"><FONT POINT-SIZE="9">&laquo;record&raquo;</FONT><BR/><B>MovieCharacter</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ id, name, film : String<BR ALIGN="LEFT"/>+ image : Path<BR ALIGN="LEFT"/>+ aliases : List&lt;String&gt;<BR ALIGN="LEFT"/>+ quotes : List&lt;String&gt; [4]<BR ALIGN="LEFT"/></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ matches(answer) : boolean<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+    CharacterCatalog [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" COLOR="#3B4A6B"><TR><TD BGCOLOR="#E3ECFA"><B>CharacterCatalog</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ load(file, baseDir) {static}<BR ALIGN="LEFT"/>+ all() : List&lt;MovieCharacter&gt;<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+    Leaderboard [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" COLOR="#3B4A6B"><TR><TD BGCOLOR="#E3ECFA"><B>Leaderboard</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">- file : Path (data/leaderboard.json)<BR ALIGN="LEFT"/></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ open(file) {static}<BR ALIGN="LEFT"/>+ record(name, points, won) : Result<BR ALIGN="LEFT"/>+ topAsJson(limit) : JSONArray<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+    GameAssets [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" COLOR="#3B4A6B"><TR><TD BGCOLOR="#E3ECFA"><B>GameAssets</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ welcome() / win() / lose() : String<BR ALIGN="LEFT"/>+ imageFor(character) : String<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+    GameConfig [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" COLOR="#3B4A6B"><TR><TD BGCOLOR="#E3ECFA"><FONT POINT-SIZE="9">&laquo;record&raquo;</FONT><BR/><B>GameConfig</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ port : int = 8080<BR ALIGN="LEFT"/>+ gameMillis : long = 60000<BR ALIGN="LEFT"/>+ target : int = 3<BR ALIGN="LEFT"/>+ maxClients : int = 5<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+  }
+  subgraph cluster_udpclient {
+    label="udp.client"; fontsize=13; style="rounded,filled"; fillcolor="#FAFAFC"; color="#8893A8"; fontname="DejaVu Sans Bold";
+    UdpImageClient [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" COLOR="#3B4A6B"><TR><TD BGCOLOR="#E3ECFA"><B>UdpImageClient</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ main(args) {static}<BR ALIGN="LEFT"/>+ onInput(text)<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+    UdpRequester [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" COLOR="#3B4A6B"><TR><TD BGCOLOR="#E3ECFA"><B>UdpRequester</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ TIMEOUT_MS = 2000<BR ALIGN="LEFT"/>+ MAX_ATTEMPTS = 3<BR ALIGN="LEFT"/></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ request(type, payload, progress) : JSONObject<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+  }
+  subgraph cluster_udpserver {
+    label="udp.server"; fontsize=13; style="rounded,filled"; fillcolor="#FAFAFC"; color="#8893A8"; fontname="DejaVu Sans Bold";
+    UdpImageServer [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" COLOR="#3B4A6B"><TR><TD BGCOLOR="#E3ECFA"><B>UdpImageServer</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ MAX_DATAGRAM_BYTES = 65507<BR ALIGN="LEFT"/></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ main(args) {static}<BR ALIGN="LEFT"/>- respond(request) : JSONObject<BR ALIGN="LEFT"/>- imageIndexFor(name) : int<BR ALIGN="LEFT"/>- fitInDatagram(payload, avatar, replyTo)<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+  }
+  ClientGui -> EventHandlers [style=dashed, arrowhead=onormal, arrowsize=1.1];
+  ClientGui -> PicturePanel [dir=back, arrowtail=diamond, arrowhead=none];
+  ClientGui -> OutputPanel [dir=back, arrowtail=diamond, arrowhead=none];
+  OutputPanel -> EventHandlers [dir=back, arrowtail=odiamond, arrowhead=none, label="notifica"];
+  ClientGui -> InputListener [dir=back, arrowtail=odiamond, arrowhead=none, label="entrega el texto"];
+  CardRenderer -> GridMaker [style=dashed, arrowhead=vee, label="usa resize()"];
+  Message -> JsonUtils [style=dashed, arrowhead=vee];
+  Message -> ProtocolException [style=dashed, arrowhead=vee, label="lanza"];
+  ProtocolException -> ErrorCode [arrowhead=vee];
+  GameServer -> ClientSession [style=dashed, arrowhead=vee, label="un hilo por cliente"];
+  GameServer -> GameConfig [style=dashed, arrowhead=vee];
+  ClientSession -> State [arrowhead=vee];
+  ClientSession -> Game [arrowhead=vee, label="partida actual"];
+  ClientSession -> Leaderboard [arrowhead=vee, label="compartido (synchronized)"];
+  ClientSession -> GameAssets [arrowhead=vee];
+  ClientSession -> CharacterCatalog [arrowhead=vee];
+  ClientSession -> NetworkUtils [style=dashed, arrowhead=vee, constraint=false];
+  ClientSession -> Message [style=dashed, arrowhead=vee, constraint=false];
+  Game -> Scoring [style=dashed, arrowhead=vee];
+  Game -> MovieCharacter [arrowhead=vee, label="actual  1"];
+  CharacterCatalog -> MovieCharacter [dir=back, arrowtail=odiamond, arrowhead=none, label="8"];
+  GameClient -> InputListener [style=dashed, arrowhead=onormal, arrowsize=1.1];
+  GameClient -> ClientGui [arrowhead=vee];
+  GameClient -> ServerConnection [arrowhead=vee];
+  GameClient -> CommandParser [style=dashed, arrowhead=vee];
+  GameClient -> CardRenderer [style=dashed, arrowhead=vee];
+  ServerConnection -> NetworkUtils [style=dashed, arrowhead=vee];
+  ServerConnection -> Message [style=dashed, arrowhead=vee];
+  UdpImageClient -> InputListener [style=dashed, arrowhead=onormal, arrowsize=1.1];
+  UdpImageClient -> ClientGui [arrowhead=vee];
+  UdpImageClient -> UdpRequester [arrowhead=vee];
+  UdpRequester -> Message [style=dashed, arrowhead=vee];
+  UdpImageServer -> Message [style=dashed, arrowhead=vee, constraint=false];
+  ServerConnection -> ClientSession [style="bold,dashed", color="#2E7D32", fontcolor="#2E7D32", penwidth=2, arrowhead=normal, dir=both, arrowtail=normal, label="TCP puerto 8080\nJSON con longitud de 4 bytes", constraint=false];
+  UdpRequester -> UdpImageServer [style="bold,dashed", color="#1565C0", fontcolor="#1565C0", penwidth=2, arrowhead=normal, dir=both, arrowtail=normal, label="UDP puerto 8080\n1 datagrama JSON por mensaje", constraint=false];
+  Leyenda [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="2" CELLPADDING="3" COLOR="#8893A8"><TR><TD COLSPAN="2"><B>Leyenda</B></TD></TR><TR><TD BGCOLOR="#FFE7B3" WIDTH="18"> </TD><TD ALIGN="LEFT">Código base del curso (adaptado)</TD></TR><TR><TD BGCOLOR="#E3ECFA"> </TD><TD ALIGN="LEFT">Clase nueva del AA2</TD></TR><TR><TD BGCOLOR="#E8F5E9"> </TD><TD ALIGN="LEFT">Enumeración</TD></TR><TR><TD BGCOLOR="#F3E5F5"> </TD><TD ALIGN="LEFT">Interfaz</TD></TR><TR><TD COLSPAN="2" ALIGN="LEFT">- - -|&gt; realiza (implementa)   &lt;&gt;&#8212; composición/agregación<BR ALIGN="LEFT"/>&#8212;&gt; asociación   - - -&gt; dependencia (usa)<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+  ErrorCode -> GameServer [style=invis, weight=4];
+  ErrorCode -> UdpImageServer [style=invis];
+  GameClient -> Leyenda [style=invis];
+  { rank=same; GameClient; UdpImageClient; }
+}

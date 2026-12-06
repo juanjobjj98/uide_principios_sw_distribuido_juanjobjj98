@@ -1,0 +1,41 @@
+// ============================================================================
+// Módulo tcp: implementación completa del juego "¿Quién lo dijo?" sobre TCP.
+//
+//   Servidor: gradlew :tcp:runServer               (puerto 8080 por defecto)
+//             gradlew :tcp:runServer -Pport=9000
+//   Cliente:  gradlew :tcp:runClient               (localhost:8080 por defecto)
+//             gradlew :tcp:runClient -Phost=192.168.1.20 -Pport=8080
+//
+// Parámetros opcionales del servidor (útiles para pruebas):
+//   -Pseconds=60      duración de la partida en segundos
+//   -Ptarget=3        frases que hay que acertar para ganar
+//   -PmaxClients=5    clientes simultáneos permitidos
+// ============================================================================
+
+dependencies {
+    implementation project(':common')
+}
+
+def host = project.findProperty('host') ?: rootProject.defaultHost
+def port = project.findProperty('port') ?: rootProject.defaultPort
+
+tasks.register('runServer', JavaExec) {
+    group = 'tcp'
+    description = 'Inicia el servidor TCP del juego (puerto por defecto 8080).'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'tcp.server.GameServer'
+    args port
+    systemProperty 'game.seconds', project.findProperty('seconds') ?: '60'
+    systemProperty 'game.target', project.findProperty('target') ?: '3'
+    systemProperty 'game.maxClients', project.findProperty('maxClients') ?: '5'
+    // El servidor no necesita pantalla: se ejecuta en modo headless (útil en una VM o en la nube).
+    systemProperty 'java.awt.headless', 'true'
+}
+
+tasks.register('runClient', JavaExec) {
+    group = 'tcp'
+    description = 'Inicia el cliente TCP con interfaz gráfica (localhost:8080 por defecto).'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'tcp.client.GameClient'
+    args host, port
+}

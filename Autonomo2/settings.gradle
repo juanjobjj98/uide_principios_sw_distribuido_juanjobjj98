@@ -1,0 +1,12 @@
+// ============================================================================
+// Aprendizaje Autónomo 2 - Principios de sistemas de software distribuido
+// Juego cliente-servidor "¿Quién lo dijo?" con TCP/UDP y protocolo JSON
+//
+// Proyecto Gradle de varios módulos:
+//   common -> código base de la interfaz gráfica + utilidades de red y del protocolo
+//   tcp    -> implementación completa del juego con TCP
+//   udp    -> implementación reducida con UDP (nombre -> imagen)
+// ============================================================================
+rootProject.name = 'autonomo2-quien-lo-dijo'
+
+include 'common', 'tcp', 'udp'

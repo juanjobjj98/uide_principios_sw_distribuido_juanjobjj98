@@ -1,0 +1,33 @@
+// ============================================================================
+// Módulo udp: implementación reducida con UDP.
+// El cliente envía su nombre en un datagrama JSON y el servidor responde con una
+// imagen asociada a ese nombre (también en JSON, codificada en Base64).
+//
+//   Servidor: gradlew :udp:runServer               (puerto 8080 por defecto)
+//   Cliente:  gradlew :udp:runClient               (localhost:8080 por defecto)
+//             gradlew :udp:runClient -Phost=192.168.1.20 -Pport=8080
+// ============================================================================
+
+dependencies {
+    implementation project(':common')
+}
+
+def host = project.findProperty('host') ?: rootProject.defaultHost
+def port = project.findProperty('port') ?: rootProject.defaultPort
+
+tasks.register('runServer', JavaExec) {
+    group = 'udp'
+    description = 'Inicia el servidor UDP que responde con una imagen (puerto por defecto 8080).'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'udp.server.UdpImageServer'
+    args port
+    systemProperty 'java.awt.headless', 'true'
+}
+
+tasks.register('runClient', JavaExec) {
+    group = 'udp'
+    description = 'Inicia el cliente UDP con interfaz gráfica (localhost:8080 por defecto).'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'udp.client.UdpImageClient'
+    args host, port
+}

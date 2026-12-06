@@ -1,0 +1,18 @@
+# Resultados de compilación de Gradle
+.gradle/
+build/
+**/build/
+
+# Marcador generado al jugar (se crea automáticamente en data/)
+data/leaderboard.json
+data/leaderboard.json.tmp
+data/leaderboard.json.danado-*
+
+# Archivos del sistema operativo y de los IDE
+.DS_Store
+Thumbs.db
+.idea/
+*.iml
+.vscode/
+bin/
+out/

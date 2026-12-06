@@ -1,0 +1,10 @@
+# Finales de línea correctos en cualquier sistema operativo
+* text=auto
+gradlew text eol=lf
+*.sh text eol=lf
+*.bat text eol=crlf
+
+# Archivos binarios
+*.jar binary
+*.jpg binary
+*.png binary

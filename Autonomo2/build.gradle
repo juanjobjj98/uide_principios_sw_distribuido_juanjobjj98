@@ -1,0 +1,75 @@
+// ============================================================================
+// Configuración común a los tres módulos (common, tcp y udp).
+//
+// Uso rápido (desde esta carpeta):
+//   Linux/macOS: ./gradlew tcpServer        Windows: gradlew.bat tcpServer
+//   Linux/macOS: ./gradlew tcpClient        Windows: gradlew.bat tcpClient
+//   Linux/macOS: ./gradlew udpServer        Windows: gradlew.bat udpServer
+//   Linux/macOS: ./gradlew udpClient        Windows: gradlew.bat udpClient
+//
+// Parámetros opcionales (por defecto host = localhost y puerto = 8080):
+//   -Phost=192.168.1.20 -Pport=9000
+// ============================================================================
+
+// Valores por defecto exigidos por el enunciado.
+ext {
+    defaultHost = 'localhost'
+    defaultPort = '8080'
+    orgJsonVersion = '20250517'
+}
+
+subprojects {
+    apply plugin: 'java'
+
+    group = 'uide.distribuidos'
+    version = '1.0.0'
+
+    repositories {
+        mavenCentral()
+    }
+
+    java {
+        sourceCompatibility = JavaVersion.VERSION_21
+        targetCompatibility = JavaVersion.VERSION_21
+    }
+
+    tasks.withType(JavaCompile).configureEach {
+        options.encoding = 'UTF-8'
+        options.compilerArgs << '-Xlint:unchecked' << '-Xlint:deprecation'
+    }
+
+    // Todas las tareas JavaExec (servidores y clientes) se ejecutan desde la raíz del
+    // proyecto para que las rutas relativas img/ y data/ funcionen igual en cualquier módulo.
+    tasks.withType(JavaExec).configureEach {
+        workingDir = rootProject.projectDir
+        // La salida de consola en UTF-8 conserva las tildes de los mensajes del servidor.
+        jvmArgs '-Dstdout.encoding=UTF-8', '-Dstderr.encoding=UTF-8'
+    }
+}
+
+// ----------------------------------------------------------------------------
+// Atajos para ejecutar desde la raíz sin escribir el nombre del módulo.
+// ----------------------------------------------------------------------------
+tasks.register('tcpServer') {
+    group = 'juego'
+    description = 'Inicia el servidor TCP del juego (equivale a :tcp:runServer).'
+    dependsOn ':tcp:runServer'
+}
+
+tasks.register('tcpClient') {
+    group = 'juego'
+    description = 'Inicia el cliente TCP con interfaz gráfica (equivale a :tcp:runClient).'
+    dependsOn ':tcp:runClient'
+}
+
+tasks.register('udpServer') {
+    group = 'juego'
+    description = 'Inicia el servidor UDP que responde con una imagen (equivale a :udp:runServer).'
+    dependsOn ':udp:runServer'
+}
+
+tasks.register('udpClient') {
+    group = 'juego'
+    description = 'Inicia el cliente UDP con interfaz gráfica (equivale a :udp:runClient).'
+    dependsOn ':udp:runClient'
+}
